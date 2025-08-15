@@ -1,0 +1,22 @@
+{
+  "name": "opensearch-sink-json",
+  "config": {
+    "connector.class": "io.aiven.kafka.connect.opensearch.OpensearchSinkConnector",
+    "tasks.max": "1",
+    "topics": "logs-amf-2,logs-smf-2,logs-webui-2,logs-chf-3,logs-pcf-2,logs-udm-2,logs-udr-2",
+    "connection.url": "http://opensearch:9200",
+    "connection.username": "admin",
+    "connection.password": "StrongPassword123!",
+    "key.ignore": "true",
+    "schema.ignore": "true",
+    "key.converter": "org.apache.kafka.connect.storage.StringConverter",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "batch.size": "200",
+    "max.retries": "5",
+    "retry.backoff.ms": "1000",
+    "index.write.method": "insert",
+    "behavior.on.malformed.documents": "warn",
+    "behavior.on.null.values": "ignore"
+  }
+}

@@ -143,6 +143,27 @@ docker compose -f docker-compose-ulcl.yaml up
 
 Check out the used configuration files at `config/ULCL`.
 
+## Observability Stack
+
+The project includes an observability stack with the following components:
+
+- Kafka: Message broker for log streaming
+- OpenSearch: Search and analytics engine for log storage
+- OpenSearch Dashboards: Visualization interface for logs
+- Filebeat: Log collector for each network function
+- Kafka Connect: Ingestion pipeline from Kafka to OpenSearch
+- Prometheus: Metrics collection and monitoring
+- Grafana: Metrics visualization and dashboarding
+- ClickHouse: Column-oriented database for analytics
+
+To start the observability stack along with the core network:
+
+```bash
+docker compose -f docker-compose-observability.yaml up
+```
+
+The observability stack includes Kafka Connect integration that automatically ingests logs from Kafka topics into OpenSearch for search and analysis.
+
 ## Reference
 
 - https://github.com/open5gs/nextepc/tree/master/docker

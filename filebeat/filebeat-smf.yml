@@ -1,0 +1,39 @@
+filebeat.inputs:
+- type: filestream
+  id: smf-logs
+  paths:
+    - '/var/lib/docker/containers/${CONTAINER_ID}/${CONTAINER_ID}-json.log'
+  parsers:
+    - ndjson:
+        message_key: log
+        overwrite_keys: true
+  prospector.scanner.symlinks: true
+
+processors:
+  - add_docker_metadata:
+      host: "unix:///var/run/docker.sock"
+      match_fields: ["container.name"]
+      match_parsers: ["docker"]
+      
+  - decode_json_fields:
+      fields: ["message"]
+      target: "json"
+      overwrite_keys: true
+  - script:
+      lang: javascript
+      source: >
+        function process(event) {
+          var message = event.Get("message");
+          if (typeof message === "string") {
+            var cleanMessage = message.replace(/\u001b\[[0-9;]*m/g, "");
+            event.Put("clean_message", cleanMessage);
+          }
+        }
+
+output.kafka:
+  hosts: ["kafka:29092"]
+  topic: "logs-smf-2"
+  codec.json:
+    pretty: false
+
+logging.level: info

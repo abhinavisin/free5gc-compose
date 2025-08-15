@@ -1,0 +1,16 @@
+{
+  "name": "opensearch-sink",
+  "config": {
+    "connector.class": "io.confluent.connect.elasticsearch.ElasticsearchSinkConnector",
+    "tasks.max": "1",
+    "topics": "logs-amf,logs-smf,logs-webui,logs-chf,logs-pcf,logs-udm,logs-udr",
+    "connection.url": "http://opensearch:9200",
+    "connection.username": "admin",
+    "connection.password": "StrongPassword123!",
+    "type.name": "_doc",
+    "key.ignore": "true",
+    "schema.ignore": "true",
+    "behavior.on.malformed.documents": "warn",
+    "behavior.on.null.values": "ignore"
+  }
+}
